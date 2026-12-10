@@ -1,35 +1,5 @@
-"""Central settings. Edit this file when the team, task types or result labels change."""
+"""UPS / FedEx tracking settings. Edit when the team or the status lists change."""
 
-# Path of the master workbook inside the repo
-MASTER_PATH = "master/Equity_OS_Quotes_Master.xlsx"
-QUOTE_SHEET = "Quote"
-
-# Exact agent names as they appear in the master (Quote!E:E) and in the summary tabs
-AGENTS = ["Mark Aldrian Castardo", "Randhel Bania"]
-
-# Task names (written to Quote!F and Quote!J). Add new tasks here.
-TASKS = ["Follow-up Email"]
-
-# Result labels already used in the master (Quote!L). Unknown ones raise a WARNING, not an error.
-RESULTS = ["No Reply", "Order Received", "Escalation", "For Escalation", "Quote Cancelled"]
-
-# Header aliases found in the agents' EOD files (case-insensitive)
-HEADER_ALIASES = {
-    "date": ["date"],
-    "name": ["name", "agent"],
-    "task": ["task"],
-    "oe": ["oe no.", "oe no", "oe number", "oe#", "oe"],
-    "result": ["result", "results"],
-    "comment": ["comment", "comments"],
-}
-
-# GitHub folders used by the automation
-PROCESSED_DIR = "eod/processed"
-
-
-# ---------------------------------------------------------------------------------------------
-# UPS / FedEx TRACKING reports
-# ---------------------------------------------------------------------------------------------
 TRACKING = {
     "ups":   {"label": "UPS",   "master_path": "master/UPS_Tracking_Master.xlsx",   "sheet": "UPS Tracking"},
     "fedex": {"label": "FedEx", "master_path": "master/FedEx_Tracking_Master.xlsx", "sheet": "FedEx Tracking"},
@@ -60,6 +30,7 @@ DISPOSITIONS = ["Multiple Lines", "Multiple Quantity", "Closed PO", "High End", 
 DISPOSITION_ALIASES = {"po closed": "Closed PO", "others": "Other", "multiple line": "Multiple Lines",
                        "multiple quantities": "Multiple Quantity", "no po/blank": "No PO / Blank"}
 
+# Header names accepted in the agents' EOD files (case-insensitive)
 TRACKING_HEADERS = {
     "date": ["date"], "name": ["name", "agent"], "task": ["task"],
     "tracking": ["tracking number", "tracking no", "tracking #", "tracking"],
@@ -71,6 +42,5 @@ TRACKING_HEADERS = {
     "questions": ["questions", "question"],
 }
 
-# Folders used by the optional GitHub Actions flow
-INCOMING_QUOTES_DIR = "eod/incoming/quotes"
-INCOMING_TRACKING_DIR = "eod/incoming/tracking"
+INCOMING_DIR = "eod/incoming"      # used by the GitHub Actions flow
+PROCESSED_DIR = "eod/processed"    # archive of every EOD file that was merged
